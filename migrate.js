@@ -3,11 +3,11 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 
-// Chargez vos fichiers JSON
+
 const oldServiceAccount = require('./old-service-account.json');
 const newServiceAccount = require('./new-service-account.json');
 
-// 1. Initialisez vos deux projets avec la nouvelle syntaxe
+
 const oldApp = initializeApp({ credential: cert(oldServiceAccount) }, 'oldApp');
 const newApp = initializeApp({ credential: cert(newServiceAccount) }, 'newApp');
 
@@ -49,7 +49,7 @@ async function runMigration() {
     for (const col of collections) {
         await migrateCollection(col);
     }
-    console.log("--- Migration terminée avec succès ---");
+    console.log("Migration terminée");
     process.exit(0);
 }
 
