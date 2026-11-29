@@ -42,7 +42,7 @@ async function migrateSupplierSubcollections() {
                 batch.set(ref, doc.data());
             });
             await batch.commit();
-            console.log(`  → ${invoicesSnap.size} invoices migrées pour ${supplierId}`);
+            console.log(`  ${invoicesSnap.size} invoices migrées pour ${supplierId}`);
         }
         
         // Migrer versements
@@ -63,11 +63,11 @@ async function migrateSupplierSubcollections() {
                 batch.set(ref, doc.data());
             });
             await batch.commit();
-            console.log(`  → ${versementsSnap.size} versements migrés pour ${supplierId}`);
+            console.log(`  ${versementsSnap.size} versements migrés pour ${supplierId}`);
         }
     }
     
-    console.log("--- Migration sous-collections terminée ---");
+    console.log(" Migration sous-collections terminée ");
     process.exit(0);
 }
 
